@@ -19,23 +19,34 @@ function App() {
 
         <div className="field">
           <label>Name</label>
-          <input {...register("name", { required: true })} />
-          {errors.name && <span>Обязательное поле</span>}
+          <input {...register("name", { required: "Введите имя" })} />
+          {errors.name && <span>{errors.name.message}</span>}
         </div>
 
         <div className="field">
           <label>Email</label>
-          <input {...register("email", { required: true })} />
-          {errors.email && <span>Обязательное поле</span>}
+          <input 
+            {...register("email", { 
+              required: "Введите почту", 
+              pattern: {
+                value: /\S+@\S+\.\S+/,
+                message: "Нужна @ и точка"
+              }
+            })} 
+          />
+          {errors.email && <span>{errors.email.message}</span>}
         </div>
 
         <div className="field">
           <label>Password</label>
           <input 
             type="password" 
-            {...register("password", { required: true, minLength: 6 })} 
+            {...register("password", { 
+              required: "Нужен пароль", 
+              minLength: { value: 6, message: "Минимум 6 символов" } 
+            })} 
           />
-          {errors.password && <span>Минимум 6 символов</span>}
+          {errors.password && <span>{errors.password.message}</span>}
         </div>
 
         <button type="submit">Отправить</button>
